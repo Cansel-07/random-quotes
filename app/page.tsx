@@ -3,6 +3,7 @@ import QuoteCard from "./QuoteCard";
 import { useQuotes } from "./QuotesContext";
 import { useTheme } from "./ThemeContext";
 import { useUser } from '@auth0/nextjs-auth0/client';
+import Link from 'next/link';
 
 export default function Home() {
   const { handleNextQuote } = useQuotes();
@@ -13,14 +14,16 @@ export default function Home() {
     <main className="flex flex-col items-center justify-center p-8 md:p-16 min-h-screen relative w-full">
       
       <div className="absolute top-6 right-6 flex gap-4 items-center">
-        
         {isLoading ? (
           <span className="text-gray-500 font-medium">Loading...</span>
         ) : user ? (
           <div className="flex items-center gap-4">
-            <span className="text-sm font-medium dark:text-gray-300">
+            <span className="text-sm font-medium dark:text-gray-300 hidden md:inline">
               Welcome, {user.name}
             </span>
+            <Link href="/create" className="text-green-600 dark:text-green-400 font-bold hover:underline">
+              Create Quote
+            </Link>
             <a href="/api/auth/logout" className="text-red-600 dark:text-red-400 font-bold hover:underline">
               Logout
             </a>
