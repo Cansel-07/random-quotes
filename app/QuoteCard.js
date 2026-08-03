@@ -1,36 +1,30 @@
 "use client";
 import { useQuotes } from "./QuotesContext";
-import { useTheme } from "./ThemeContext";
 
 export default function QuoteCard() {
   const { quotes, currentIndex, handleLike } = useQuotes();
-  const { theme } = useTheme(); 
-  
   const quoteData = quotes[currentIndex];
 
   return (
-    <div style={{ 
-      border: theme === "light" ? "1px solid #ccc" : "1px solid #444", 
-      padding: "20px", 
-      borderRadius: "8px", 
-      maxWidth: "500px", 
-      margin: "20px auto", 
-      textAlign: "center", 
-      backgroundColor: theme === "light" ? "#fff" : "#1e1e1e", 
-      color: theme === "light" ? "#333" : "#f9f9f9",
-      transition: "all 0.3s ease"
-    }}>
-      <p style={{ fontSize: "1.2rem", fontStyle: "italic" }}>&quot;{quoteData.quote}&quot;</p>
-      <p style={{ fontWeight: "bold", color: theme === "light" ? "#555" : "#aaa" }}>- {quoteData.author}</p>
+    <div className="border border-gray-300 dark:border-gray-700 p-6 rounded-xl max-w-lg w-full mx-auto text-center bg-white dark:bg-gray-800 shadow-md transition-colors duration-300">
+      <p className="text-xl md:text-2xl italic text-gray-800 dark:text-gray-200">
+        &quot;{quoteData.quote}&quot;
+      </p>
+      <p className="font-bold text-gray-500 dark:text-gray-400 mt-4">
+        - {quoteData.author}
+      </p>
       
-      <div style={{ marginTop: "20px", display: "flex", justifyContent: "center", alignItems: "center", gap: "10px" }}>
+      <div className="mt-6 flex justify-center items-center gap-4">
         <button 
           onClick={handleLike}
-          style={{ padding: "8px 16px", cursor: "pointer", backgroundColor: "#ff4757", color: "white", border: "none", borderRadius: "4px" }}
+          aria-label="Like Quote"
+          className="px-4 py-2 cursor-pointer bg-red-500 hover:bg-red-600 text-white border-none rounded-md font-medium transition-colors"
         >
           ❤️ Like
         </button>
-        <span style={{ fontWeight: "bold" }}>Likes: {quoteData.likeCount}</span>
+        <span className="font-bold text-gray-700 dark:text-gray-300">
+          Likes: {quoteData.likeCount}
+        </span>
       </div>
     </div>
   );

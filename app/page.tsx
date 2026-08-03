@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import QuoteCard from "./QuoteCard";
 import { useQuotes } from "./QuotesContext";
 import { useTheme } from "./ThemeContext";
@@ -8,22 +9,29 @@ export default function Home() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <main style={{ padding: "50px", textAlign: "center", fontFamily: "sans-serif" }}>
+    <main className="flex flex-col items-center justify-center p-8 md:p-16 min-h-screen relative w-full">
       
-      <button 
-        onClick={toggleTheme}
-        style={{ position: "absolute", top: "20px", right: "20px", padding: "10px 15px", cursor: "pointer", borderRadius: "8px", border: "1px solid #ccc", background: theme === "light" ? "#eee" : "#333", color: theme === "light" ? "#000" : "#fff", fontWeight: "bold" }}
-      >
-        {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
-      </button>
+      <div className="absolute top-6 right-6 flex gap-4 items-center">
+        <Link href="/login" className="text-blue-600 dark:text-blue-400 font-bold hover:underline">
+          Login / Sign Up
+        </Link>
+        <button 
+          onClick={toggleTheme}
+          aria-label="Toggle Dark Mode"
+          className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold transition-colors"
+        >
+          {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+        </button>
+      </div>
 
-      <h1>Random Quote Generator</h1>
+      <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center mt-12 md:mt-0">Random Quote Generator</h1>
       
       <QuoteCard />
 
       <button 
         onClick={handleNextQuote}
-        style={{ marginTop: "20px", padding: "10px 20px", fontSize: "1rem", cursor: "pointer", backgroundColor: "#2ed573", color: "white", border: "none", borderRadius: "4px", fontWeight: "bold" }}
+        aria-label="Show Random Quote"
+        className="mt-8 px-6 py-3 text-lg cursor-pointer bg-green-500 hover:bg-green-600 text-white rounded-md font-bold transition-colors shadow-sm"
       >
         Show Random Quote
       </button>
