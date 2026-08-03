@@ -1,20 +1,36 @@
 "use client";
-import Link from "next/link";
 import QuoteCard from "./QuoteCard";
 import { useQuotes } from "./QuotesContext";
 import { useTheme } from "./ThemeContext";
+import { useUser } from '@auth0/nextjs-auth0/client';
 
 export default function Home() {
   const { handleNextQuote } = useQuotes();
   const { theme, toggleTheme } = useTheme();
+  const { user, isLoading } = useUser();
 
   return (
     <main className="flex flex-col items-center justify-center p-8 md:p-16 min-h-screen relative w-full">
       
       <div className="absolute top-6 right-6 flex gap-4 items-center">
-        <Link href="/login" className="text-blue-600 dark:text-blue-400 font-bold hover:underline">
-          Login / Sign Up
-        </Link>
+        
+        {isLoading ? (
+          <span className="text-gray-500 font-medium">Loading...</span>
+        ) : user ? (
+          <div className="flex items-center gap-4">
+            <span className="text-sm font-medium dark:text-gray-300">
+              Welcome, {user.name}
+            </span>
+            <a href="/api/auth/logout" className="text-red-600 dark:text-red-400 font-bold hover:underline">
+              Logout
+            </a>
+          </div>
+        ) : (
+          <a href="/api/auth/login" className="text-blue-600 dark:text-blue-400 font-bold hover:underline">
+            Login / Sign Up
+          </a>
+        )}
+
         <button 
           onClick={toggleTheme}
           aria-label="Toggle Dark Mode"
