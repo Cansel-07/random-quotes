@@ -12,8 +12,8 @@ export type ActionState = {
 };
 
 const quoteSchema = z.object({
-  quoteText: z.string().trim().min(10, { message: "Must be at least 10 chars" }),
-  author: z.string().trim().min(3, { message: "Must be at least 3 chars" }),
+  quoteText: z.string().trim().min(10, { message: "Must be at least 10 characters long" }),
+  author: z.string().trim().min(3, { message: "Must be at least 3 characters long" }),
 });
 
 export async function createQuoteAction(prevState: ActionState, formData: FormData): Promise<ActionState> {
@@ -26,26 +26,8 @@ export async function createQuoteAction(prevState: ActionState, formData: FormDa
 
   if (!validatedData.success) {
     return {
+      message: "Validation Error",
       errors: validatedData.error.flatten().fieldErrors,
-      message: "Missing Fields. Failed to Create Quote.",
-    };
-  }
-
-  try {
-    const response = await fetch(`${process.env.AUTH0_BASE_URL}/api/quotes`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(validatedData.data),
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to save quote");
-    }
-  } catch (error) {
-    console.error(error);
-    return {
-      message: "Database Error: Failed to Create Quote.",
-      errors: {},
     };
   }
 

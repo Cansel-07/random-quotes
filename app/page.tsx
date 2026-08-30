@@ -21,14 +21,16 @@ export default function Home() {
             <span className="text-sm font-medium dark:text-gray-300 hidden md:inline">
               Welcome, {user.name}
             </span>
-            <Link href="/create" className="text-green-600 dark:text-green-400 font-bold hover:underline">
+            <Link href="/quotes/new" className="text-green-600 dark:text-green-400 font-bold hover:underline">
               Create Quote
             </Link>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/api/auth/logout" className="text-red-600 dark:text-red-400 font-bold hover:underline">
               Logout
             </a>
           </div>
         ) : (
+          /* eslint-disable-next-line @next/next/no-html-link-for-pages */
           <a href="/api/auth/login" className="text-blue-600 dark:text-blue-400 font-bold hover:underline">
             Login / Sign Up
           </a>
