@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { createQuoteAction } from "./actions";
+import { useRouter } from "next/navigation";
 
 const quoteSchema = z.object({
   quoteText: z.string().trim().min(10, { message: "Quote must be at least 10 characters long." }),
@@ -13,6 +13,8 @@ const quoteSchema = z.object({
 type QuoteFormValues = z.infer<typeof quoteSchema>;
 
 export default function CreateQuotePage() {
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
@@ -23,11 +25,22 @@ export default function CreateQuotePage() {
   });
 
   const onSubmit = async (data: QuoteFormValues) => {
-    const formData = new FormData();
-    formData.append("quoteText", data.quoteText);
-    formData.append("author", data.author);
-    
-    await createQuoteAction({ message: "" }, formData);
+    try {
+      const response = await fetch("/api/quotes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        router.refresh(); 
+        router.push("/"); 
+      } else {
+        console.error("Failed to save quote");
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
   };
 
   return (
