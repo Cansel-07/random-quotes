@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { QuotesProvider } from "./QuotesContext";
 import { ThemeProvider } from "./ThemeContext";
-import { UserProvider } from '@auth0/nextjs-auth0/client';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,13 +18,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen`}>
-        <UserProvider>
-          <ThemeProvider>
-            <QuotesProvider>
-              {children}
-            </QuotesProvider>
-          </ThemeProvider>
-        </UserProvider>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
