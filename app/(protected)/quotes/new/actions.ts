@@ -1,22 +1,14 @@
 "use server";
 
-import { z } from "zod";
 import { redirect } from "next/navigation";
+import { quoteSchema, type ActionState } from "@/types/quote";
 
-export type ActionState = {
-  message: string;
-  errors?: {
-    quoteText?: string[];
-    author?: string[];
-  };
-};
+export type { ActionState };
 
-const quoteSchema = z.object({
-  quoteText: z.string().trim().min(10, { message: "Must be at least 10 characters long" }),
-  author: z.string().trim().min(3, { message: "Must be at least 3 characters long" }),
-});
-
-export async function createQuoteAction(prevState: ActionState, formData: FormData): Promise<ActionState> {
+export async function createQuoteAction(
+  prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
   const rawData = {
     quoteText: formData.get("quoteText"),
     author: formData.get("author"),
@@ -26,10 +18,16 @@ export async function createQuoteAction(prevState: ActionState, formData: FormDa
 
   if (!validatedData.success) {
     return {
-      message: "Validation Error",
+      message: "Please fix the highlighted fields and try again.",
       errors: validatedData.error.flatten().fieldErrors,
     };
   }
+
+  // TODO: once a server-side session check and a database layer exist,
+  // (1) verify the caller is authenticated and return a form-level message
+  // such as "You must be logged in to add a quote." if not, and
+  // (2) persist `validatedData.data`, returning a message such as
+  // "Failed to save your quote, please try again." if the write fails.
 
   redirect("/");
 }
